@@ -402,10 +402,11 @@ def main():
                 st.rerun()
         return
 
+    box = st.container()
     with st.sidebar:
         level = st.radio("Explain it for", list(LEVELS), index=0)
-        up = st.file_uploader("Your file (optional)", type=TYPES)
-        use_file = st.toggle("Answer my prompts from the file", value=True, disabled=up is None)
+        up = box.file_uploader("Your file (optional)", type=TYPES)
+        use_file = box.toggle("Answer my prompts from the file", value=True, disabled=up is None)
         st.caption("Your prompts, and text from the file when it is used, are sent to "
                    "Featherless. Don't use confidential work files without approval.")
         st.caption("The model makes mistakes. Check important points against the file.")
@@ -423,7 +424,7 @@ def main():
     if has_file:
         file_controls()
     elif not s.chat:
-        st.write("Type a prompt below, or add a file in the sidebar to have it taught to you.")
+        st.write("Type a prompt below, or add a file above to have it taught to you.")
 
     kind = "question" if has_file and use_file else "chat"
     prompt = st.chat_input("Ask about the file" if kind == "question" else "Type any prompt")
