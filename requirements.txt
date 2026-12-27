@@ -1,0 +1,7 @@
+streamlit>=1.40
+requests
+pypdf
+python-docx
+python-pptx
+openpyxl
+keyring
